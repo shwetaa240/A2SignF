@@ -88,17 +88,6 @@ const Home = () => {
                   <Link to="/text-to-avatar">Try Text to ISL</Link>
                 </Button>
               </div>
-
-              <div className="flex items-center gap-6 text-sm text-muted-foreground">
-                <div className="flex items-center gap-2">
-                  <Smartphone className="h-4 w-4 text-primary" />
-                  <span>Fully Responsive</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Shield className="h-4 w-4 text-success" />
-                  <span>WCAG 2.1 AA</span>
-                </div>
-              </div>
             </div>
 
             {/* Right: Hero Image */}

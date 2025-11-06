@@ -94,7 +94,7 @@ const About = () => {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="space-y-12">
               <div>
-                <h2 className="text-3xl font-bold mb-6">The Problem</h2>
+                <h2 className="text-3xl font-bold mb-6">The Challenge</h2>
                 <p className="text-lg text-muted-foreground leading-relaxed mb-4">
                   Over 70 million deaf and hard-of-hearing individuals in India face daily
                   communication barriers. Traditional captioning services are often expensive,
@@ -109,7 +109,7 @@ const About = () => {
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold mb-6">Our Solution</h2>
+                <h2 className="text-3xl font-bold mb-6">What We Do</h2>
                 <p className="text-lg text-muted-foreground leading-relaxed mb-4">
                   Clario provides real-time, multilingual speech-to-text captioning with AI-powered
                   text simplification and ISL avatar translation—all in one seamless platform. We

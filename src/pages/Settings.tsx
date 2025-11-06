@@ -35,9 +35,6 @@ const Settings = () => {
   const [defaultLanguage, setDefaultLanguage] = useState("en");
   const [autoDetect, setAutoDetect] = useState(true);
 
-  // Display Settings
-  const [darkMode, setDarkMode] = useState(false);
-  const [highContrast, setHighContrast] = useState(false);
 
   const handleSave = () => {
     toast({
@@ -223,40 +220,6 @@ const Settings = () => {
             </CardContent>
           </Card>
 
-          {/* Display Settings */}
-          <Card className="rounded-2xl border-2">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Palette className="h-5 w-5 text-primary" />
-                Display Settings
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="flex items-center justify-between">
-                <div className="space-y-0.5">
-                  <Label htmlFor="dark-mode">Dark Mode</Label>
-                  <p className="text-xs text-muted-foreground">
-                    Use dark theme for reduced eye strain
-                  </p>
-                </div>
-                <Switch id="dark-mode" checked={darkMode} onCheckedChange={setDarkMode} />
-              </div>
-
-              <div className="flex items-center justify-between">
-                <div className="space-y-0.5">
-                  <Label htmlFor="high-contrast">High Contrast Mode</Label>
-                  <p className="text-xs text-muted-foreground">
-                    Enhance contrast for better visibility
-                  </p>
-                </div>
-                <Switch
-                  id="high-contrast"
-                  checked={highContrast}
-                  onCheckedChange={setHighContrast}
-                />
-              </div>
-            </CardContent>
-          </Card>
 
           {/* Save Button */}
           <div className="flex justify-end">

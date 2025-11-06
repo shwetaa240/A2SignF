@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Accessibility } from "lucide-react";
+import { Menu, X, Subtitles } from "lucide-react";
 import { useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -17,13 +18,13 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
             <div className="bg-primary rounded-xl p-2 group-hover:scale-110 transition-transform">
-              <Accessibility className="h-6 w-6 text-primary-foreground" />
+              <Subtitles className="h-6 w-6 text-primary-foreground" />
             </div>
             <span className="text-xl font-bold text-foreground">Clario</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6">
             <Link
               to="/live-captioning"
               className="text-foreground hover:text-primary transition-colors font-medium"
@@ -48,6 +49,7 @@ const Navbar = () => {
             >
               About
             </Link>
+            <ThemeToggle />
             <Button asChild variant="hero" size="sm">
               <Link to="/live-captioning">Get Started</Link>
             </Button>

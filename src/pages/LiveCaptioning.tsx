@@ -1,9 +1,11 @@
+// src/pages/LiveCaptioning.tsx
+
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HelpPopover from "@/components/HelpPopover";
 import LanguageSelector from "@/components/LanguageSelector";
-import ModeToggle, { DisplayMode } from "@/components/ModeToggle";
+import ModeToggle, { type DisplayMode } from "@/components/ModeToggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
@@ -94,24 +96,25 @@ const LiveCaptioning = () => {
           <Card className="rounded-2xl border-2">
             <CardContent className="p-4">
               <div className="flex flex-col md:flex-row items-center gap-4">
+                
+                {/* ✅ THIS IS THE CORRECTED BUTTON */}
                 <Button
                   variant={isListening ? "destructive" : "hero"}
                   size="lg"
                   onClick={toggleListening}
-                  className="gap-2"
+                  className="gap-2 btn-glare-effect btn-hero-shimmer"
                 >
                   {isListening ? (
-                    <>
-                      <MicOff className="h-5 w-5" />
-                      Stop Listening
-                    </>
+                    <MicOff className="h-5 w-5" />
                   ) : (
-                    <>
-                      <Mic className="h-5 w-5" />
-                      Start Listening
-                    </>
+                    <Mic className="h-5 w-5" />
                   )}
+                  
+                  {isListening ? "Stop Listening" : "Start Listening"}
+
+                  <span className="glare" />
                 </Button>
+                {/* END OF FIX */}
 
                 <Button variant="outline" size="lg" onClick={handleFileUpload} className="gap-2">
                   <Upload className="h-5 w-5" />

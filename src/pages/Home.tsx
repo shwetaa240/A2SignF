@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HelpPopover from "@/components/HelpPopover";
+import AnimatedHeroText from "@/components/AnimatedHeroText"; 
 import {
   Mic,
   MessageSquare,
@@ -13,11 +14,33 @@ import {
   Heart,
   Shield,
   Smartphone,
+  Eye, // Added for new section
 } from "lucide-react";
-import heroImage from "@/assets/hero-image.jpg";
+// ✅ 1. RE-ADDED HERO IMAGE IMPORT
+import heroImage from "@/assets/hero-image.jpg"; 
 
 const Home = () => {
-  const features = [
+
+  // ✅ 2. DEFINED KEY FEATURES FOR NEW INTRO SECTION
+  const keyFeatures = [
+    {
+      icon: <Mic className="h-8 w-8 text-primary" />,
+      title: "Live Captioning",
+      description: "Real-time speech-to-text in 9+ Indian languages.",
+    },
+    {
+      icon: <Eye className="h-8 w-8 text-accent" />,
+      title: "AI Text Simplification",
+      description: "Makes complex text easy for everyone to understand.",
+    },
+    {
+      icon: <User className="h-8 w-8 text-success" />,
+      title: "ISL Avatar Translation",
+      description: "Converts text directly into Indian Sign Language.",
+    },
+  ];
+
+  const allFeatures = [
     {
       icon: <Mic className="h-8 w-8 text-primary" />,
       title: "Real-Time Captioning",
@@ -71,9 +94,7 @@ const Home = () => {
                 <span>Accessibility First</span>
               </div>
 
-              <h1 className="text-4xl lg:text-6xl font-bold leading-tight text-balance">
-                Real-Time <span className="text-primary">Accessibility</span> for All
-              </h1>
+              <AnimatedHeroText />
 
               <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
                 Experience multilingual speech-to-text captioning, AI-powered text simplification,
@@ -81,25 +102,44 @@ const Home = () => {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button asChild variant="hero" size="lg">
-                  <Link to="/live-captioning">Start Captioning</Link>
+                <Button
+                  asChild
+                  variant="hero"
+                  size="lg"
+                  className="btn-glare-effect btn-hero-shimmer"
+                >
+                  <Link to="/live-captioning">
+                    Start Captioning
+                    <span className="glare" />
+                  </Link>
                 </Button>
-                <Button asChild variant="outline" size="lg">
-                  <Link to="/text-to-avatar">Try Text to ISL</Link>
+                
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="btn-glare-effect"
+                >
+                  <Link to="/text-to-avatar">
+                    Try Text to ISL
+                    <span className="glare" />
+                  </Link>
                 </Button>
               </div>
             </div>
 
             {/* Right: Hero Image */}
             <div className="relative animate-slide-up">
+              {/* ✅ 3. RE-ADDED <img> TAG & FLOATING BADGES */}
               <div className="relative rounded-3xl overflow-hidden shadow-2xl">
                 <img
                   src={heroImage}
                   alt="People using accessibility technology with captions and sign language"
-                  className="w-full h-auto object-cover"
+                  className="w-full h-auto object-cover aspect-[4/3]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
               </div>
+              
               {/* Floating Elements */}
               <div className="absolute -top-4 -right-4 bg-accent text-accent-foreground px-4 py-2 rounded-2xl shadow-lg animate-bounce-subtle">
                 <p className="text-sm font-semibold">9 Languages</p>
@@ -112,22 +152,50 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Features Grid */}
+      {/* ✅ 4. ADDED NEW INTRO & KEY FEATURES SECTION */}
       <section className="py-20 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Small Intro Text */}
+          <div className="text-center mb-16 space-y-4 max-w-3xl mx-auto">
+            <h2 className="text-3xl lg:text-4xl font-bold">
+              Bridging Communication Gaps with AI
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Clario is an all-in-one accessibility tool designed for India. We break down
+              barriers for Deaf, hard-of-hearing, and low-literacy users with three core features.
+            </p>
+          </div>
+          
+          {/* Gradient Key Feature Boxes */}
+          <div className="grid md:grid-cols-3 gap-8">
+            {keyFeatures.map((feature, index) => (
+              <div key={index} className="keyfeature-card">
+                <div className="bg-primary/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                  {feature.icon}
+                </div>
+                <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* All Features Grid */}
+      <section className="py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 space-y-4">
             <h2 className="text-3xl lg:text-4xl font-bold">Powerful Features</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Everything you need to break communication barriers and create an inclusive
-              experience
+              Everything you need to create a truly inclusive experience
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, index) => (
+            {allFeatures.map((feature, index) => (
               <Card
                 key={index}
-                className="border-2 hover:border-primary transition-all duration-300 hover:shadow-lg rounded-2xl group"
+                className="border-2 bg-background hover:border-primary transition-all duration-300 hover:shadow-lg rounded-2xl group"
               >
                 <CardContent className="p-6 space-y-4">
                   <div className="bg-primary/10 w-16 h-16 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -156,17 +224,23 @@ const Home = () => {
             <Button
               asChild
               size="lg"
-              className="bg-background text-foreground hover:bg-background/90 shadow-xl"
+              className="bg-background text-foreground hover:bg-background/90 shadow-xl btn-glare-effect"
             >
-              <Link to="/live-captioning">Get Started Free</Link>
+              <Link to="/live-captioning">
+                Get Started Free
+                <span className="glare" />
+              </Link>
             </Button>
             <Button
               asChild
               size="lg"
               variant="outline"
-              className="border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+              className="border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary btn-glare-effect"
             >
-              <Link to="/about">Learn More</Link>
+              <Link to="/about">
+                Learn More
+                <span className="glare" />
+              </Link>
             </Button>
           </div>
         </div>

@@ -1,3 +1,5 @@
+// src/pages/About.tsx
+
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HelpPopover from "@/components/HelpPopover";
@@ -162,34 +164,37 @@ const About = () => {
               <Button
                 variant="outline"
                 size="lg"
-                className="gap-2 border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+                className="gap-2 border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary btn-glare-effect"
                 asChild
               >
                 <a href="mailto:hello@clario.com">
                   <Mail className="h-5 w-5" />
                   Email Us
+                  <span className="glare" />
                 </a>
               </Button>
               <Button
                 variant="outline"
                 size="lg"
-                className="gap-2 border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+                className="gap-2 border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary btn-glare-effect"
                 asChild
               >
                 <a href="https://github.com" target="_blank" rel="noopener noreferrer">
                   <Github className="h-5 w-5" />
                   GitHub
+                  <span className="glare" />
                 </a>
               </Button>
               <Button
                 variant="outline"
                 size="lg"
-                className="gap-2 border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+                className="gap-2 border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary btn-glare-effect"
                 asChild
               >
                 <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
                   <Linkedin className="h-5 w-5" />
                   LinkedIn
+                  <span className="glare" />
                 </a>
               </Button>
             </div>

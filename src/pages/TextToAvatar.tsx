@@ -1,3 +1,5 @@
+// src/pages/TextToAvatar.tsx
+
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -93,7 +95,7 @@ const TextToAvatar = () => {
                 onClick={handleGenerate}
                 variant="hero"
                 size="lg"
-                className="w-full"
+                className="w-full btn-glare-effect btn-hero-shimmer"
                 disabled={isAnimating}
               >
                 {isAnimating ? (
@@ -103,10 +105,11 @@ const TextToAvatar = () => {
                   </>
                 ) : (
                   <>
-                    <Play className="h-5 w-5" />
+                    <Play className="h-5 w-5 mr-2" />
                     Generate ISL Animation
                   </>
                 )}
+                <span className="glare" />
               </Button>
             </CardContent>
           </Card>
@@ -165,11 +168,11 @@ const TextToAvatar = () => {
 
               {text.trim() && (
                 <div className="flex gap-3">
-                  <Button variant="outline" size="lg" onClick={handleReplay} className="flex-1">
+                  <Button variant="outline" size="lg" onClick={handleReplay} className="flex-1 gap-2">
                     <RotateCcw className="h-5 w-5" />
                     Replay
                   </Button>
-                  <Button variant="accent" size="lg" onClick={handleDownload} className="flex-1">
+                  <Button variant="accent" size="lg" onClick={handleDownload} className="flex-1 gap-2">
                     <Download className="h-5 w-5" />
                     Download
                   </Button>
